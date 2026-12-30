@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -5,6 +7,9 @@ plugins {
 }
 
 val compose = "1.9.5"
+
+// The key of the published app is kept out of the project: FACE_STUDIO_SIGNING says where its properties file is.
+val signing = providers.environmentVariable("FACE_STUDIO_SIGNING").orNull?.let { path -> Properties().apply { file(path).inputStream().use { load(it) } } }
 
 android {
     // The code keeps the package of Windch, which it comes from; the app is another one.
@@ -26,13 +31,18 @@ android {
         create("sinAvisos") { dimension = "avisos"; buildConfigField("boolean", "NOTICES", "false") }
     }
 
+    if (signing != null) signingConfigs.create("published") {
+        storeFile = file(signing.getProperty("storeFile")); storePassword = signing.getProperty("storePassword")
+        keyAlias = signing.getProperty("keyAlias"); keyPassword = signing.getProperty("keyPassword")
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
-            // Signed with the debug key so the APK installs as it is; use your own key to publish.
-            signingConfig = signingConfigs.getByName("debug")
+            // Without the published key, with the debug one, so that the APK installs as it is.
+            signingConfig = signingConfigs.getByName(if (signing != null) "published" else "debug")
         }
         // As fast as the final one, but with the tools to try things on a real watch from the computer.
         create("ensayo") { initWith(getByName("release")); matchingFallbacks += "release" }

@@ -8,3 +8,6 @@ captures/
 .externalNativeBuild/
 .cxx/
 out/
+*.p12
+*.jks
+signing.properties

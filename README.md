@@ -31,15 +31,15 @@ The health, notifications, music, alarms, weather and workout screens come from 
 
 ## Install
 
-There is no download yet: build it as described below. Android 9 or later.
+Android 9 or later. Download the APK from [Releases](https://github.com/IamSuhaib/Face-Studio-for-X5i/releases/latest).
 
 1. Pair the watch with the phone through HONOR Health, as usual.
-2. Install the APK with `adb install -r app-completa-debug.apk`. Play Protect may block it if you open it on the phone, because the app asks to read notifications.
+2. Open the APK on the phone and allow the installation. Play Protect may block it, because the app asks to read notifications and doesn't come from a store. If so, install it from a computer with USB debugging: `adb install -r Face-Studio-for-X5i-1.0.0.apk`.
 3. The watch talks to one app at a time. Before sending a face, close HONOR Health with **Force stop**; the app takes you to that screen.
 
 ## Build
 
-JDK 17 and the Android SDK are needed.
+JDK 17 and the Android SDK are needed. An APK you build is signed with your own debug key, so it won't install over the one from Releases: uninstall that one first, which deletes the faces saved in it.
 
 ```
 ./gradlew :app:assembleCompletaDebug
