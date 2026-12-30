@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "FaceStudioForX5i"
+rootProject.name = "X5iFaceStudio"
 include(":app")

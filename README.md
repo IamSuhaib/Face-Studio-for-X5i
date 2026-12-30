@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/icon.png" width="112" alt=""></p>
 
-# Face Studio for X5i
+# X5i Face Studio
 
 Android app to design watch faces for the **HONOR Watch X5i** on the phone and send them to the watch over Bluetooth. No developer account and no computer needed.
 
@@ -34,7 +34,7 @@ The health, notifications, music, alarms, weather and workout screens come from 
 Android 9 or later. Download the APK from [Releases](https://github.com/IamSuhaib/Face-Studio-for-X5i/releases/latest).
 
 1. Pair the watch with the phone through HONOR Health, as usual.
-2. Open the APK on the phone and allow the installation. Play Protect may block it, because the app asks to read notifications and doesn't come from a store. If so, install it from a computer with USB debugging: `adb install -r Face-Studio-for-X5i-1.0.0.apk`.
+2. Open the APK on the phone and allow the installation. Play Protect may block it, because the app asks to read notifications and doesn't come from a store. If so, install it from a computer with USB debugging: `adb install -r X5i-Face-Studio-1.0.0.apk`.
 3. The watch talks to one app at a time. Before sending a face, close HONOR Health with **Force stop**; the app takes you to that screen.
 
 ## Build
