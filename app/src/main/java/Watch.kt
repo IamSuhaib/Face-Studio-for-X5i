@@ -146,10 +146,17 @@ object Watch {
             throw e
         }
         sending = Sending.Checking
-        val now = link.installed()
-        Log.i(TAG, "sent $ID $version, answer: $answer")
-        Log.i(TAG, "on the watch: " + now.joinToString { "${it.id} ${it.version} ${it.state}" })
-        val mine = now.firstOrNull { it.id == ID && it.version == version } ?: throw IOException("the watch did not save the face ($answer)")
+        // The watch can take a few seconds to list a face it has just received: ask again before calling it lost.
+        var mine: Installed? = null
+        for (look in 1..6) {
+            if (look > 1) Thread.sleep(2000)
+            val now = link.installed()
+            Log.i(TAG, "sent $ID $version, look $look, answer: $answer")
+            Log.i(TAG, "on the watch: " + now.joinToString { "${it.id} ${it.version} ${it.state}" })
+            mine = now.firstOrNull { it.id == ID && it.version == version }
+            if (mine != null) break
+        }
+        if (mine == null) throw IOException("the watch did not save the face ($answer)")
         return Sending.Done(mine.active)
     }
 
